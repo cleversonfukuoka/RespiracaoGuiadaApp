@@ -8,8 +8,26 @@
 import SwiftUI
 
 struct SettingsView: View {
+    
+    var version: String {
+        Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0"
+    }
+    
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+
+        VStack (alignment: .center) {
+            
+            Text("Feito por")
+            Text("Cleverson Fukuoka")
+                .font(.footnote)
+            
+            Text("Versão - \(version)")
+                .font(.footnote)
+                .padding(.top, 16)
+            
+        }
+        
+        
     }
 }
 

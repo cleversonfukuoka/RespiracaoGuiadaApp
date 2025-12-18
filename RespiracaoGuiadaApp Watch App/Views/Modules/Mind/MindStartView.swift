@@ -6,13 +6,91 @@
 //
 
 import SwiftUI
+import WatchKit
 
-struct MindStart: View {
+struct MindStartView: View {
+    
+    @Environment(\.dismiss) var dismiss
+    @State var selection: Int = 1
+    @ObservedObject var model: MenuData
+    
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+                       
+        ZStack {
+            
+            bg
+            
+            TabView(selection: $selection)  {
+                
+                buttonEnd
+                
+                animations
+                    .tag(1)
+                
+                MindTimerView(minutos: model.timerInt, onComplete: {
+                    dismiss()
+                })
+                    .tag(2)
+                
+                NowPlayingView()
+                    .tag(3)
+                
+                               
+            }
+            .tabViewStyle(.verticalPage)
+            .navigationBarBackButtonHidden()
+            
+        }
+        
+        
     }
 }
 
+
+// MARK: - Viewbuilders
+extension MindStartView {
+    
+    @ViewBuilder
+    var buttonEnd: some View {
+       
+        Button("Finalizar") {
+            dismiss()
+        }
+        .glassEffect(.regular.tint(.red).interactive())
+        .padding()
+        .tag(0)
+        
+    }
+    
+    @ViewBuilder
+    var animations: some View {
+        
+        switch model.section {
+        case .spirit:
+            SpiritAnimationView()
+        case .breath:
+            BreathAnimationView()
+        case .reflect:
+            ReflectAnimationView()
+        }
+    }
+    
+    @ViewBuilder
+    var bg: some View {
+        
+        LinearGradient(gradient: Gradient(colors: [Color.black,
+                                                   Color.black,
+                                                   Color.black,
+                                                   Color.gray
+                                        .opacity(0.2)]),
+                       startPoint: .top,
+                       endPoint: .bottom)
+        .ignoresSafeArea()
+        
+    }
+    
+}
+
 #Preview {
-    MindStart()
+    MindStartView(model: MenuData(section: .spirit))
 }

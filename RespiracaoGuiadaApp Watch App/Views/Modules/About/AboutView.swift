@@ -9,7 +9,21 @@ import SwiftUI
 
 struct AboutView: View {
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        
+        ScrollView {
+            
+            VStack(alignment: .leading, spacing: 8.0) {
+                
+                Text("Title")
+                    .font(.headline)
+                    .bold()
+                
+                Text("Este app foi criado para ajudar você a encontrar equilibrio e paz...")
+                    .padding(.bottom,22)
+                
+            }
+            .padding()
+        }
     }
 }
 
